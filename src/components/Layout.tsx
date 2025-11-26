@@ -21,7 +21,6 @@ const AppLayout: React.FC = () => {
     token: { colorBgContainer },
   } = theme.useToken();
 
-  // 定义logo样式
   const logoStyle = {
     logo: {
       height: 32,
@@ -31,7 +30,7 @@ const AppLayout: React.FC = () => {
     },
   };
 
-  // 定义菜单配置项（替代children方式）
+
   const menuItems = [
     {
       key: 'home',
@@ -118,7 +117,7 @@ const AppLayout: React.FC = () => {
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
-      {/* 左侧导航栏 */}
+
       <Sider 
         collapsible 
         collapsed={collapsed} 
@@ -139,11 +138,11 @@ const AppLayout: React.FC = () => {
             background: '#fff0f3',
             borderRight: '1px solid #ffccd5',
           }}
-          items={menuItems} // 使用items配置替代children
+          items={menuItems} 
         />
       </Sider>
 
-      {/* 主内容区 */}
+
       <Layout>
         <Header 
           style={{ 
@@ -165,7 +164,7 @@ const AppLayout: React.FC = () => {
             borderRadius: '8px',
           }}
         >
-          <Outlet /> {/* 路由出口：显示当前页面内容 */}
+          <Outlet /> 
         </Content>
       </Layout>
     </Layout>

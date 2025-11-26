@@ -21,7 +21,7 @@ export default function StudentQuery({ onStudentSelect, onDeleteSuccess }) {
       const data = await studentApi.getStudentByNo(studentNo);
       setStudentInfo(data);
       setErrorMsg('');
-      onStudentSelect?.(data); // 传递学生信息给父组件（用于修改）
+      onStudentSelect?.(data); 
     } catch (error) {
       setErrorMsg(error.message);
       setStudentInfo(null);
@@ -31,10 +31,10 @@ export default function StudentQuery({ onStudentSelect, onDeleteSuccess }) {
     }
   };
 
-  // 删除学生逻辑
+
   const handleDelete = async () => {
     if (!studentInfo) return;
-    if (!window.confirm('确定要删除该学生信息吗？')) return; // 二次确认
+    if (!window.confirm('确定要删除该学生信息吗？')) return; 
 
     try {
       setDeleteLoading(true);
@@ -42,7 +42,7 @@ export default function StudentQuery({ onStudentSelect, onDeleteSuccess }) {
       setErrorMsg('');
       setStudentInfo(null);
       onStudentSelect?.(null);
-      onDeleteSuccess?.(); // 通知父组件删除成功
+      onDeleteSuccess?.(); 
       alert('删除成功！');
     } catch (error) {
       setErrorMsg('删除失败：' + error.message);
@@ -79,7 +79,7 @@ export default function StudentQuery({ onStudentSelect, onDeleteSuccess }) {
           <p><strong>学号：</strong>{studentInfo.studentNo}</p>
           <p><strong>姓名：</strong>{studentInfo.name}</p>
           <p><strong>性别：</strong>{studentInfo.gender === 'MALE' ? '男' : '女'}</p>
-          <p><strong>出生日期：</strong>{studentInfo.birthDate?.split('T')[0] || studentInfo.birthDate}</p>
+          <p><strong>出生日期：</strong>{studentInfo.birthDate?.split('T')[0]}</p>
           <p><strong>家庭地址：</strong>{studentInfo.homeAddress}</p>
           <p><strong>紧急电话：</strong>{studentInfo.emergencyPhone}</p>
           

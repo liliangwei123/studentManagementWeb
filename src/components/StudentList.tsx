@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Button, Typography, Space, Spin, Pagination, message } from 'antd';
+import { Card, Button, Typography, Space, Spin, Pagination, message, Modal } from 'antd';
+import { ExclamationCircleOutlined } from '@ant-design/icons'; 
 import { EditOutlined, DeleteOutlined, UserOutlined } from '@ant-design/icons';
-// 注意：确保 studentApi 中的类型定义与实际接口返回一致
 import { studentApi, Student, PaginatedData, ApiResponse } from '@/api/student';
 
 const { Title, Text } = Typography;
+const { confirm } = Modal; 
 
 interface StudentListProps {
   onEditStudent?: (student: Student) => void;
@@ -76,31 +77,38 @@ const StudentList: React.FC<StudentListProps> = ({ onEditStudent }) => {
     }
   };
 
+  // 2. 修改handleDelete函数
   const handleDelete = async (studentNo: number | string, studentName: string) => {
-    try {
-      if (!window.confirm(`确定删除学生【${studentName}(${studentNo})】吗？`)) return;
-      
-      setLoading(true);
-      // 关键：删除接口返回 ApiResponse<boolean> 类型（带 code/message）
-      const response: ApiResponse<boolean> = await studentApi.deleteStudent(Number(studentNo));
-      
-      console.log('删除请求响应：', response);
-      
-      // 注意：这里的 code 需与后端实际成功码一致（例如后端用 200 则改 200）
-      if (response.code === 200) { 
-        messageApi.success(`学生【${studentName}】删除成功！`);
-        fetchStudentList(current, pageSize); // 重新加载列表
-      } else {
-        throw new Error(response.message || '删除失败（后端返回非成功状态）');
-      }
-      
-    } catch (error) {
-      const err = error as Error;
-      console.error('删除失败：', err);
-      messageApi.error(`删除失败：${err.message}`);
-    } finally {
-      setLoading(false);
-    }
+    // 改用Antd Modal确认
+    confirm({
+      title: '确认删除',
+      icon: <ExclamationCircleOutlined style={{ color: '#ff4d4f' }} />,
+      content: `您确定要删除学生【${studentName}(${studentNo})】吗？`,
+      okText: '确认删除',
+      cancelText: '取消',
+      okType: 'danger',
+      maskClosable: false,
+      async onOk() {
+        try {
+          setLoading(true);
+          const response: ApiResponse<boolean> = await studentApi.deleteStudent(Number(studentNo));
+          
+          // 注意：这里的code要和后端一致（后端成功码是0就改成0）
+          if (response.code === 0) { 
+            messageApi.success(`学生【${studentName}】删除成功！`);
+            fetchStudentList(current, pageSize); // 删除后刷新列表
+          } else {
+            throw new Error(response.message || '删除失败');
+          }
+        } catch (error) {
+          const err = error as Error;
+          console.error('删除失败：', err);
+          messageApi.error(`删除失败：${err.message}`);
+        } finally {
+          setLoading(false);
+        }
+      },
+    });
   };
 
   const handleRetryLoad = () => {

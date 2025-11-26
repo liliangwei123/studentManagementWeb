@@ -27,9 +27,9 @@ const homeStyle = {
   title: {
     fontSize: '6rem',
     background: 'linear-gradient(90deg, #ff6b9d, #ff9a8b)',
-    '-webkit-background-clip': 'text',
-    '-webkit-text-fill-color': 'transparent',
-    fontFamily: '"Ma Shan Zheng", cursive, sans-serif', // 艺术字体
+    WebkitBackgroundClip: 'text', 
+    WebkitTextFillColor: 'transparent',
+    fontFamily: '"Ma Shan Zheng", cursive, sans-serif',
     textShadow: '2px 2px 4px rgba(255, 107, 157, 0.3)',
   },
 };

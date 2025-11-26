@@ -1,17 +1,17 @@
 import React from 'react';
-import { Typography, message } from 'antd';
+import { Typography} from 'antd';
 import StudentList from '@/components/StudentList';
 import { Student } from '@/api/student';
+import { useNavigate } from 'react-router-dom';
 
 const { Title } = Typography;
 
 const ListStudent: React.FC = () => {
+  const navigate = useNavigate(); // 确保初始化
 
-  // 处理学生编辑回调（跳转到编辑页面或触发编辑逻辑）
   const handleEditStudent = (student: Student) => {
-    message.info(`准备编辑学生：${student.name}`);
-    // 可跳转到编辑页面，例如：navigate(`/student/edit/${student.studentNo}`);
-    // 或触发模态框编辑逻辑
+    // 跳转到带学号的编辑页面
+    navigate(`/student/edit/${student.studentNo}`); 
   };
 
   return (

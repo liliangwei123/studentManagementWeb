@@ -76,7 +76,7 @@ const SearchStudent: React.FC = () => {
             <span>根据学号查询学生</span>
           </div>
         }
-        bordered={true}
+        variant="outlined"
         style={{ boxShadow: '0 2px 8px rgba(255, 107, 157, 0.05)' }}
       >
         <div style={{ marginBottom: '24px' }}>
@@ -156,7 +156,13 @@ const SearchStudent: React.FC = () => {
                 {student.gender === 'MALE' ? '男' : '女'}
               </Descriptions.Item>
               <Descriptions.Item label="出生日期">
-                {student.birthDate}
+                  {student.birthDate 
+                  ? new Date(student.birthDate).toLocaleDateString('zh-CN', { 
+                      year: 'numeric', 
+                      month: '2-digit', 
+                      day: '2-digit' 
+                    }) 
+                  : '无'}
               </Descriptions.Item>
               <Descriptions.Item label="紧急电话">
                 {student.emergencyPhone}

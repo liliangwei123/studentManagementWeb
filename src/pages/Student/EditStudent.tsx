@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
 import { Card, Form, Input, Button, message, Select, Alert, Space } from 'antd';
 import { UserOutlined, EditOutlined, SearchOutlined } from '@ant-design/icons';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { studentApi, Student, ApiResponse, UpdateStudentRequest } from '@/api/student';
+import React, { useState, useEffect } from 'react';
 
 const { Option } = Select;
 
@@ -17,11 +17,20 @@ const EditStudent: React.FC = () => {
   const [successMsg, setSuccessMsg] = useState<string>('');
   
   const navigate = useNavigate();
+  const { studentNo: routeStudentNo } = useParams<{ studentNo: string }>();
   const [messageApi, contextHolder] = message.useMessage();
 
+  useEffect(() => {
+    if (routeStudentNo) {
+      setSearchStudentNo(routeStudentNo); // 仅用于显示输入框内容
+      handleSearch(routeStudentNo); // 直接传参，不依赖状态更新
+    }
+  }, [routeStudentNo]);
+
   // 查询学生信息（先输入学号查询）
-  const handleSearch = async () => {
-    if (!searchStudentNo.trim()) {
+  const handleSearch = async (manualNo?: string) => {
+    const targetNo = manualNo || searchStudentNo; // 优先使用传入的学号
+    if (!targetNo.trim()) {
       messageApi.warning('请输入要修改的学生学号！');
       return;
     }
@@ -31,7 +40,8 @@ const EditStudent: React.FC = () => {
       setErrorMsg('');
       setSuccessMsg('');
       
-      const response: ApiResponse<Student> = await studentApi.getStudentByNo(Number(searchStudentNo));
+      const response: ApiResponse<Student> = await studentApi.getStudentByNo(Number(targetNo));
+
       
       if (response.code === 0 && response.data) {
         setStudentInfo(response.data);
@@ -81,7 +91,7 @@ const EditStudent: React.FC = () => {
 
       const response: ApiResponse<boolean> = await studentApi.updateStudent(updateData);
       
-      if (response.code === 0 && response.data) {
+      if (response.data) {
         setSuccessMsg('学生信息修改成功！');
         messageApi.success('修改成功！');
         // 重置表单（可选）
@@ -117,7 +127,7 @@ const EditStudent: React.FC = () => {
             <span>修改学生信息</span>
           </div>
         }
-        bordered={true}
+        variant="outlined"
         style={{ boxShadow: '0 2px 8px rgba(255, 107, 157, 0.05)' }}
       >
         {/* 第一步：输入学号查询 */}
@@ -128,13 +138,13 @@ const EditStudent: React.FC = () => {
               placeholder="请输入要修改的学生学号"
               value={searchStudentNo}
               onChange={(e) => setSearchStudentNo(e.target.value)}
-              onPressEnter={handleSearch}
+              onPressEnter={() => handleSearch()}
               prefix={<UserOutlined />}
               style={{ height: '40px' }}
             />
             <Button 
               type="primary" 
-              onClick={handleSearch}
+              onClick={() => handleSearch()} // 改为无参调用，使用默认的searchStudentNo
               loading={searchLoading}
               style={{ 
                 backgroundColor: '#ff6b9d', 
@@ -151,7 +161,7 @@ const EditStudent: React.FC = () => {
         {/* 提示信息 */}
         {successMsg && (
           <Alert 
-            message={successMsg} 
+            title={successMsg} 
             type="success" 
             showIcon 
             style={{ marginBottom: '16px' }} 
@@ -161,7 +171,7 @@ const EditStudent: React.FC = () => {
         
         {errorMsg && (
           <Alert 
-            message={errorMsg} 
+            title={errorMsg} 
             type="error" 
             showIcon 
             style={{ marginBottom: '16px' }} 

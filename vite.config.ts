@@ -38,11 +38,9 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      // 匹配所有以/api开头的请求
       '/api': {
         target: 'http://localhost:8080',
         changeOrigin: true,
-        // 确保rewrite正确：把/api替换为空字符串
         rewrite: (path) => path.replace(/^\/api/, ''),
       },
     },

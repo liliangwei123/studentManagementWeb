@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { studentApi } from '../api/student';
 
 export default function StudentUpdate({ studentInfo, onUpdateSuccess }) {
-  // 表单状态（从查询结果回显）
+
   const [formData, setFormData] = useState({
     studentNo: '',
     name: '',
@@ -16,7 +16,7 @@ export default function StudentUpdate({ studentInfo, onUpdateSuccess }) {
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
-  // 当查询到学生信息时，自动回显到表单
+
   useEffect(() => {
     if (studentInfo) {
       setFormData({
@@ -30,7 +30,6 @@ export default function StudentUpdate({ studentInfo, onUpdateSuccess }) {
     }
   }, [studentInfo]);
 
-  // 输入变化处理
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
@@ -38,7 +37,7 @@ export default function StudentUpdate({ studentInfo, onUpdateSuccess }) {
     setSuccessMsg('');
   };
 
-  // 表单验证（复用新增的逻辑）
+
   const validateForm = () => {
     if (!formData.studentNo.trim()) return '学号不能为空！';
     if (!formData.name.trim()) return '姓名不能为空！';
@@ -48,7 +47,7 @@ export default function StudentUpdate({ studentInfo, onUpdateSuccess }) {
     return null;
   };
 
-  // 提交修改
+
   const handleUpdate = async (e) => {
     e.preventDefault();
     const validateResult = validateForm();
@@ -61,7 +60,7 @@ export default function StudentUpdate({ studentInfo, onUpdateSuccess }) {
       setSubmitting(true);
       await studentApi.updateStudent(formData);
       setSuccessMsg('修改学生信息成功！');
-      onUpdateSuccess?.(); // 通知父组件更新数据
+      onUpdateSuccess?.(); 
     } catch (error) {
       setErrorMsg(error.message);
     } finally {
@@ -69,7 +68,7 @@ export default function StudentUpdate({ studentInfo, onUpdateSuccess }) {
     }
   };
 
-  // 无查询结果时隐藏修改表单
+
   if (!studentInfo) return null;
 
   return (
@@ -86,7 +85,7 @@ export default function StudentUpdate({ studentInfo, onUpdateSuccess }) {
             type="number"
             name="studentNo"
             value={formData.studentNo}
-            disabled={true} // 学号不可修改
+            disabled={true} 
             style={{ width: '100%', padding: '8px', marginTop: '5px', backgroundColor: '#f5f5f5' }}
           />
         </div>
